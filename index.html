@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teardown Tray — take an everyday thing apart, piece by piece</title>
+  <meta name="description" content="Unscrew an everyday object piece by piece onto a mechanic's tray, read what each real part does, then ask a Pollinations guide questions or take a rebuild challenge.">
+  <meta name="theme-color" content="#e9edf0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3440'/%3E%3Crect x='6' y='15' width='20' height='11' rx='2' fill='%23f08a24'/%3E%3Cpath d='M9 15V9h14v6' stroke='%23c9d3dc' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='16' cy='20.5' r='2.2' fill='%232b3440'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Teardown Tray home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><rect x="6" y="15" width="20" height="11" rx="2" fill="#f08a24"/><path d="M9 15V9h14v6" stroke="#e9edf0" stroke-width="2.4" fill="none"/><circle cx="16" cy="20.5" r="2.2" fill="#2b3440"/></svg></span>
+      <span class="brand-text"><b>Teardown Tray</b><small>Take it apart, piece by piece</small></span>
+    </a>
+    <nav class="object-tabs" id="objectTabs" aria-label="Choose an object"></nav>
+    <div class="top-actions">
+      <label class="model-pick">
+        <span>Model</span>
+        <select id="modelSelect" aria-label="Pollinations text model"></select>
+      </label>
+      <div class="connect-slot" id="connectSlot">
+        <polli-connect budget="1" expiry="1" models="text" permissions="usage"></polli-connect>
+        <a class="btn btn-primary" id="fallbackConnect" hidden href="#">Connect with Pollinations</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="alert" hidden>
+    <div class="banner-text">
+      <strong id="bannerTitle"></strong>
+      <span id="bannerMsg"></span>
+    </div>
+    <div class="banner-actions">
+      <button class="btn btn-small" id="bannerRetry" type="button">Retry</button>
+      <button class="btn btn-small btn-ghost" id="bannerDismiss" type="button" aria-label="Dismiss error">Dismiss</button>
+    </div>
+  </div>
+
+  <main class="bench" id="bench">
+    <section class="mat-col" aria-label="Work mat">
+      <div class="mat-head">
+        <div>
+          <p class="kicker" id="matKicker">Work mat</p>
+          <h1 id="objectName">Stapler</h1>
+        </div>
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="mat" id="mat"></div>
+      <div class="mat-tools" id="matTools"></div>
+    </section>
+
+    <aside class="tray-col" aria-label="Parts tray and notes">
+      <section class="tray" id="tray"></section>
+      <section class="notes" id="notes" aria-live="polite"></section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>Part facts are written and checked by hand. The Pollinations guide answers questions and sets the rebuild challenge from those facts only. Requests are paid from your own Pollinations balance; quest credit works.</span>
+    <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="22"></a>
+  </footer>
+</body>
+</html>
